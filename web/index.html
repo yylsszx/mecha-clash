@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MECHA CLASH 钢核对决：Rust + WebAssembly 编写的复古像素机甲格斗游戏，内置神经进化 AI 自主训练与对战。" />
+  <title>MECHA CLASH · 钢核对决 | Rust + WASM 像素机甲格斗</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand__kicker">NEURO-EVOLUTION ARENA</span>
+        <h1 class="brand__title">MECHA<span class="brand__slash">/</span>CLASH</h1>
+        <p class="brand__cn">钢核对决 · 复古像素机甲格斗</p>
+      </div>
+      <div class="badges">
+        <span class="badge">RUST</span>
+        <span class="badge">WASM</span>
+        <span class="badge">PIXEL ART</span>
+        <span class="badge badge--ai">NEURO AI</span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="crt" id="crt">
+        <canvas id="game" width="512" height="288" aria-label="MECHA CLASH 游戏画面"></canvas>
+        <div class="crt__scanlines"></div>
+        <div class="crt__glow"></div>
+        <div class="loading" id="loading">
+          <div class="loading__bar"><span></span></div>
+          <p>正在装载机甲核心…</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="fullscreen" type="button">全屏</button>
+        <button id="reset-ai" type="button">重置 AI 存档</button>
+        <span class="toolbar__hint">ENTER 开始 · ESC 暂停</span>
+      </div>
+    </main>
+
+    <section class="panel">
+      <div class="panel__col">
+        <h2>操作方式</h2>
+        <div class="controls">
+          <div class="controls__block">
+            <h3>玩家 1 · VULCAN</h3>
+            <ul>
+              <li><kbd>A</kbd><kbd>D</kbd> 移动</li>
+              <li><kbd>W</kbd> / <kbd>SPACE</kbd> 跳跃（可二段跳）</li>
+              <li><kbd>S</kbd> 下蹲 / 快速下落 / 穿越平台</li>
+              <li><kbd>J</kbd> 轻击（可连段）</li>
+              <li><kbd>K</kbd> 重击（浮空起手）</li>
+              <li><kbd>L</kbd> 射击（长按蓄力）</li>
+              <li><kbd>U</kbd> 格挡 / 精准弹反</li>
+              <li><kbd>I</kbd> SURGE 爆发（能量满时）</li>
+              <li><kbd>SHIFT</kbd> 冲刺 / 空中冲刺</li>
+            </ul>
+          </div>
+          <div class="controls__block">
+            <h3>玩家 2 · WRAITH</h3>
+            <ul>
+              <li><kbd>←</kbd><kbd>→</kbd> 移动</li>
+              <li><kbd>↑</kbd> 跳跃</li>
+              <li><kbd>↓</kbd> 下蹲</li>
+              <li><kbd>,</kbd> 轻击</li>
+              <li><kbd>.</kbd> 重击</li>
+              <li><kbd>/</kbd> 射击</li>
+              <li><kbd>;</kbd> 格挡</li>
+              <li><kbd>'</kbd> SURGE</li>
+              <li><kbd>R-SHIFT</kbd> 冲刺</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel__col">
+        <h2>战斗系统</h2>
+        <ul class="systems">
+          <li><b>护盾 SHIELD</b>：优先吸收伤害，脱战 2.5 秒后自动回复。</li>
+          <li><b>装甲 ARMOR</b>：三层结构，存在时机体伤害降低 35%，破碎会触发硬直。</li>
+          <li><b>机体 HULL</b>：主生命值，归零后核心暴露。</li>
+          <li><b>核心 CORE</b>：最终 100 点生命，暴露后受到伤害 +20%，被击毁即 K.O.</li>
+          <li><b>热量 / 推进 / SURGE</b>：攻击积累热量，过热锁死；冲刺消耗推进；SURGE 满槽可爆发。</li>
+          <li><b>胜负</b>：三局两胜，60 秒一局；时间到按总生命比例判定，平局进入突然死亡。</li>
+        </ul>
+        <p class="note">
+          AI ARENA 中两台机甲均由浏览器内运行的神经网络操控，后台以进化算法持续训练，
+          冠军权重会自动保存到 localStorage，下次打开继续进化。
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>MECHA CLASH v1.0 · 全部核心逻辑使用 Rust 编写并编译为 WebAssembly</span>
+      <span>程序化像素素材 · 无外部图片资源 · Cloudflare Pages</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
