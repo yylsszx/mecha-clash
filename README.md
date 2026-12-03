@@ -8,7 +8,7 @@
 
 ## 在线试玩
 
-部署到 Cloudflare Pages 后可直接访问（见下方“部署”）。
+**在线试玩：<https://mecha-clash.pages.dev>**
 
 源码仓库：<https://github.com/yylsszx/mecha-clash>
 
