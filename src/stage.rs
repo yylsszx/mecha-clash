@@ -34,8 +34,8 @@ impl Stage {
                 Platform { x: 734.0, y: 186.0, w: 140.0, h: 8.0 },
                 Platform { x: 440.0, y: 132.0, w: 144.0, h: 8.0 },
             ],
-            left: 18.0,
-            right: WORLD_W - 18.0,
+            left: 44.0,
+            right: WORLD_W - 44.0,
         }
     }
 

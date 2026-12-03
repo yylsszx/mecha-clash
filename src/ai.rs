@@ -24,7 +24,7 @@ pub fn observe(m: &Match, side: usize) -> [f32; N_IN] {
     let s = &m.mechas[side];
     let o = &m.mechas[1 - side];
     let mut f = [0.0f32; N_IN];
-    f[0] = (s.pos.x - 18.0).min(1006.0 - s.pos.x) / 512.0;
+    f[0] = (s.pos.x - 44.0).min(980.0 - s.pos.x) / 512.0;
     f[1] = s.pos.y / 288.0;
     f[2] = s.vel.x * s.facing / 250.0;
     f[3] = s.vel.y / 450.0;
