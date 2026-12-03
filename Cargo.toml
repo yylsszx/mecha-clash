@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2021"
 license = "MIT"
 description = "MECHA CLASH - retro pixel mecha fighting game with neuro-evolution AI, written in Rust and compiled to WebAssembly."
-repository = "https://github.com/mecha-clash/mecha-clash"
+repository = "https://github.com/yylsszx/mecha-clash"
 keywords = ["wasm", "game", "rust", "pixel-art", "neuroevolution"]
 categories = ["games", "wasm"]
 
